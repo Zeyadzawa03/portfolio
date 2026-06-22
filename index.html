@@ -67,8 +67,20 @@
         </div>
         <div class="hero-info">
             <div class="hero-photo-wrapper">
-                <div class="hero-photo">
-                    <img src="Zeyad.png" alt="Zeyad Zawahrah" />
+                <div class="cyber-photo-frame">
+                    <canvas id="photoParticles" class="photo-particles"></canvas>
+                    <div class="cyber-ring"></div>
+                    <div class="cyber-ring cyber-ring-2"></div>
+                    <div class="hero-photo">
+                        <img src="Zeyad.png" alt="Zeyad Zawahrah" />
+                        <div class="scan-line"></div>
+                    </div>
+                    <div class="cyber-id-panel">
+                        <p><span class="id-label">ID:</span> <span class="id-value">ZEYAD_ZAWAHRAH</span></p>
+                        <p><span class="id-label">ROLE:</span> <span class="id-value">SOC ANALYST</span></p>
+                        <p><span class="id-label">CLEARANCE:</span> <span class="id-value id-accent">AUTHORIZED</span></p>
+                        <p><span class="id-label">STATUS:</span> <span class="id-value id-accent">ONLINE</span></p>
+                    </div>
                 </div>
             </div>
             <div class="hero-badge">CYBERSECURITY PROFESSIONAL</div>
@@ -80,10 +92,10 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                     Get In Touch
                 </a>
-                <a href="Zeyad-Zawahrah-CV.pdf" target="_blank" rel="noopener" class="btn btn-outline">
+                <button class="btn btn-outline" id="viewCvBtn">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                     View My CV
-                </a>
+                </button>
             </div>
             <div class="hero-stats">
                 <div class="stat">
@@ -164,13 +176,6 @@
                     <h3>SIEM & XDR</h3>
                     <p>IBM QRadar SIEM/SOAR & Trend Micro Vision One XDR/EDR platforms</p>
                 </div>
-                <div class="focus-card">
-                    <div class="focus-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                    </div>
-                    <h3>Threat Intelligence & IR</h3>
-                    <p>Log analysis, event correlation, malicious IP investigation, and incident handling procedures</p>
-                </div>
             </div>
         </div>
     </div>
@@ -197,6 +202,7 @@
                     <span class="skill-tag">Burp Suite</span>
                     <span class="skill-tag">Metasploit</span>
                     <span class="skill-tag">Nmap</span>
+                    <span class="skill-tag">Splunk</span>
                 </div>
             </div>
 
@@ -277,7 +283,7 @@
                         <div class="timeline-meta">
                             <span class="timeline-date">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                Feb 2025 &mdash; Present
+                                Feb 2026 &mdash; June 2026
                             </span>
                             <span class="timeline-location">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -624,6 +630,20 @@
 </footer>
 
 </div><!-- end main-content -->
+
+<!-- CV Terminal Modal -->
+<div class="cv-modal-overlay" id="cvModal">
+    <div class="cv-terminal-box">
+        <div class="cv-term-bar">
+            <span class="cv-dot cv-dot-red"></span>
+            <span class="cv-dot cv-dot-yellow"></span>
+            <span class="cv-dot cv-dot-green"></span>
+            <span class="cv-term-title">zeyad@security:~/documents</span>
+            <button class="cv-term-close" id="cvModalClose">&times;</button>
+        </div>
+        <div class="cv-term-body" id="cvTermBody"></div>
+    </div>
+</div>
 
 <script src="script.js"></script>
 </body>

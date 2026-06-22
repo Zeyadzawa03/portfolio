@@ -416,6 +416,74 @@ function animateCounters() {
 
 animateCounters();
 
+// ===== Cyber Photo Particles =====
+(function initPhotoParticles() {
+    const canvas = document.getElementById('photoParticles');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    function resize() {
+        const frame = canvas.parentElement;
+        canvas.width = frame.offsetWidth + 120;
+        canvas.height = frame.offsetHeight + 40;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const particles = [];
+    for (let i = 0; i < 35; i++) {
+        particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 2 + 0.5,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: (Math.random() - 0.5) * 0.4,
+            opacity: Math.random() * 0.6 + 0.2,
+            pulse: Math.random() * Math.PI * 2,
+        });
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.pulse += 0.02;
+
+            if (p.x < 0) p.x = canvas.width;
+            if (p.x > canvas.width) p.x = 0;
+            if (p.y < 0) p.y = canvas.height;
+            if (p.y > canvas.height) p.y = 0;
+
+            const currentOpacity = p.opacity * (0.5 + Math.sin(p.pulse) * 0.5);
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0, 212, 255, ' + currentOpacity + ')';
+            ctx.fill();
+
+            particles.forEach(p2 => {
+                const dx = p.x - p2.x;
+                const dy = p.y - p2.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 80 && dist > 0) {
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(p2.x, p2.y);
+                    ctx.strokeStyle = 'rgba(0, 212, 255, ' + (0.08 * (1 - dist / 80)) + ')';
+                    ctx.lineWidth = 0.5;
+                    ctx.stroke();
+                }
+            });
+        });
+
+        requestAnimationFrame(draw);
+    }
+
+    draw();
+})();
+
 // ===== Smooth scroll =====
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -426,3 +494,91 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
+
+// ===== CV Terminal Modal =====
+(function () {
+    var btn = document.getElementById('viewCvBtn');
+    var modal = document.getElementById('cvModal');
+    var closeBtn = document.getElementById('cvModalClose');
+    var body = document.getElementById('cvTermBody');
+    if (!btn || !modal) return;
+
+    var lines = [
+        { type: 'prompt', text: 'cd ~/documents' },
+        { type: 'result', text: '' },
+        { type: 'prompt', text: 'cat Zeyad Zawahrah -CV.pdf' },
+        { type: 'result', text: '[+] Reading file... 414.1 KB' },
+        { type: 'result', text: '[+] Format: PDF Document' },
+        { type: 'result', text: '[+] Author: Zeyad Zawahrah' },
+        { type: 'result', text: '[+] Subject: Cybersecurity Portfolio' },
+        { type: 'success', text: '[✓] File ready. Opening in secure viewer...' },
+    ];
+
+    var isAnimating = false;
+
+    function addLine(line) {
+        var el = document.createElement('div');
+        el.classList.add('cv-line');
+
+        if (line.type === 'prompt') {
+            el.innerHTML = '<span class="cv-prompt">zeyad@security:~/documents$</span> <span class="cv-cmd">' + line.text + '</span>';
+        } else if (line.type === 'success') {
+            el.innerHTML = '<span class="cv-success">' + line.text + '</span>';
+        } else {
+            el.innerHTML = '<span class="cv-result">' + line.text + '</span>';
+        }
+
+        body.appendChild(el);
+    }
+
+    function runAnimation() {
+        isAnimating = true;
+        body.innerHTML = '';
+        var i = 0;
+
+        function next() {
+            if (i >= lines.length) {
+                setTimeout(function () {
+                    modal.classList.remove('active');
+                    isAnimating = false;
+                    setTimeout(function () {
+                        window.open('Zeyad Zawahrah -CV.pdf', '_blank');
+                    }, 400);
+                }, 800);
+                return;
+            }
+
+            var line = lines[i];
+            if (line.text === '' && line.type === 'result') {
+                i++;
+                setTimeout(next, 200);
+                return;
+            }
+
+            addLine(line);
+            i++;
+            var delay = line.type === 'prompt' ? 500 : 350;
+            setTimeout(next, delay);
+        }
+
+        next();
+    }
+
+    btn.addEventListener('click', function () {
+        if (isAnimating) return;
+        modal.classList.add('active');
+        setTimeout(runAnimation, 400);
+    });
+
+    closeBtn.addEventListener('click', function () {
+        modal.classList.remove('active');
+        isAnimating = false;
+    });
+
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+            modal.classList.remove('active');
+            isAnimating = false;
+        }
+    });
+})();

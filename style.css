@@ -378,29 +378,66 @@ img {
     color: var(--accent);
 }
 
-/* Hero Photo */
+/* Hero Photo — Cyber Frame */
 .hero-photo-wrapper {
-    margin-bottom: 24px;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: center;
+}
+
+.cyber-photo-frame {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.photo-particles {
+    position: absolute;
+    top: -40px;
+    left: -60px;
+    width: calc(100% + 120px);
+    height: calc(100% + 40px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cyber-ring {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 216px;
+    height: 216px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 212, 255, 0.12);
+    z-index: 1;
+    animation: ringPulse 3s ease-in-out infinite;
+}
+
+.cyber-ring-2 {
+    width: 232px;
+    height: 232px;
+    top: -16px;
+    border: 1px solid rgba(0, 212, 255, 0.06);
+    animation-delay: 1.5s;
+}
+
+@keyframes ringPulse {
+    0%, 100% { opacity: 0.4; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.03); }
 }
 
 .hero-photo {
-    width: 140px;
-    height: 140px;
+    width: 200px;
+    height: 200px;
     border-radius: 50%;
     overflow: hidden;
     border: 3px solid var(--accent);
-    box-shadow: 0 0 25px rgba(0, 212, 255, 0.25), 0 0 60px rgba(0, 212, 255, 0.1);
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.3), 0 0 80px rgba(0, 212, 255, 0.1), inset 0 0 30px rgba(0, 0, 0, 0.3);
     position: relative;
     background: var(--bg-primary);
-}
-
-.hero-photo::before {
-    content: '';
-    position: absolute;
-    inset: -3px;
-    border-radius: 50%;
-    background: var(--gradient-1);
-    z-index: -1;
+    z-index: 2;
     animation: photoGlow 3s ease-in-out infinite alternate;
 }
 
@@ -413,9 +450,66 @@ img {
     transform: scale(1.25);
 }
 
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    box-shadow: 0 0 12px var(--accent), 0 0 25px rgba(0, 212, 255, 0.3);
+    opacity: 0.7;
+    z-index: 3;
+    animation: scanMove 3.5s ease-in-out infinite;
+}
+
+@keyframes scanMove {
+    0% { top: 10%; opacity: 0; }
+    10% { opacity: 0.7; }
+    50% { top: 65%; opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% { top: 90%; opacity: 0; }
+}
+
 @keyframes photoGlow {
-    0% { box-shadow: 0 0 15px rgba(0, 212, 255, 0.3); }
-    100% { box-shadow: 0 0 35px rgba(0, 212, 255, 0.5); }
+    0% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.2), 0 0 60px rgba(0, 212, 255, 0.06); }
+    100% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.4), 0 0 80px rgba(0, 212, 255, 0.12); }
+}
+
+.cyber-id-panel {
+    margin-top: 18px;
+    padding: 14px 24px;
+    background: rgba(10, 14, 23, 0.9);
+    border: 1px solid var(--accent-dim);
+    border-radius: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.9;
+    z-index: 2;
+    position: relative;
+    backdrop-filter: blur(10px);
+    text-align: left;
+    min-width: 230px;
+}
+
+.cyber-id-panel p {
+    margin: 0;
+    display: flex;
+    gap: 8px;
+}
+
+.id-label {
+    color: var(--text-muted);
+    font-weight: 700;
+    min-width: 100px;
+}
+
+.id-value {
+    color: var(--text-secondary);
+}
+
+.id-accent {
+    color: var(--accent);
 }
 
 /* Hero Info */
@@ -1697,4 +1791,128 @@ img {
         flex-direction: column;
         gap: 16px;
     }
+}
+
+/* ===== CV Terminal Modal ===== */
+.cv-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.cv-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cv-terminal-box {
+    width: 560px;
+    max-width: 90vw;
+    background: var(--bg-secondary);
+    border: 1px solid var(--accent-dim);
+    border-radius: var(--radius-md);
+    box-shadow: 0 0 60px rgba(0, 212, 255, 0.1), 0 20px 60px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.4s ease;
+}
+
+.cv-modal-overlay.active .cv-terminal-box {
+    transform: scale(1) translateY(0);
+}
+
+.cv-term-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+}
+
+.cv-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.cv-dot-red { background: #ff5f57; }
+.cv-dot-yellow { background: #febc2e; }
+.cv-dot-green { background: #28c840; }
+
+.cv-term-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-left: 8px;
+}
+
+.cv-term-close {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: var(--transition);
+    line-height: 1;
+}
+
+.cv-term-close:hover {
+    color: var(--red);
+}
+
+.cv-term-body {
+    padding: 20px 22px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 2.2;
+    min-height: 180px;
+    color: var(--text-primary);
+}
+
+.cv-term-body .cv-line {
+    opacity: 0;
+    transform: translateX(-8px);
+    animation: cvLineIn 0.3s ease forwards;
+}
+
+.cv-term-body .cv-prompt {
+    color: var(--accent);
+}
+
+.cv-term-body .cv-cmd {
+    color: var(--text-primary);
+}
+
+.cv-term-body .cv-result {
+    color: var(--text-secondary);
+    padding-left: 4px;
+}
+
+.cv-term-body .cv-success {
+    color: var(--green);
+}
+
+@keyframes cvLineIn {
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Button style fix for CV button */
+#viewCvBtn {
+    font-family: var(--font-main);
+    cursor: pointer;
 }

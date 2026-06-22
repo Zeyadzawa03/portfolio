@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_Preview__preview_start",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "PowerShell([System.IO.Directory]::GetFiles\\('C:\\\\ZeZo'\\))",
+      "PowerShell([System.IO.Directory]::GetFiles\\('C:\\\\ZeZo'\\) | ForEach-Object { \"$_  \\($\\(\\([System.IO.FileInfo]$_\\).Length\\) bytes\\)\" })",
+      "PowerShell(Copy-Item -LiteralPath 'C:\\\\ZeZo\\\\Zeyad Zawahrah -CV.pdf' -Destination 'C:\\\\Users\\\\user\\\\Desktop\\\\portfolio\\\\Zeyad-Zawahrah-CV.pdf' -Force)"
+    ]
+  }
+}
